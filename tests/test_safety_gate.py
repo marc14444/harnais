@@ -64,6 +64,36 @@ class TestSafetyGate(unittest.TestCase):
                 self.assertEqual(res.returncode, 0, f"Devrait autoriser : {cmd}")
                 self.assertEqual(res.stdout.strip(), "")
 
+    def test_blocked_file_paths(self):
+        blocked_payloads = [
+            {"input": {"AbsolutePath": "/Users/yaman/project/.env"}},
+            {"input": {"TargetFile": ".env.production"}},
+            {"input": {"path": "/Users/yaman/.ssh/id_rsa"}},
+            {"input": {"file_path": "certs/private.pem"}},
+            {"input": {"AbsolutePath": "/Users/yaman/.aws/credentials"}},
+        ]
+
+        for payload in blocked_payloads:
+            with self.subTest(payload=payload):
+                res = run_safety_gate(payload)
+                self.assertEqual(res.returncode, 2, f"Devrait bloquer : {payload}")
+                output = json.loads(res.stdout)
+                self.assertEqual(output.get("decision"), "block")
+
+    def test_allowed_file_paths(self):
+        allowed_payloads = [
+            {"input": {"AbsolutePath": "/Users/yaman/project/.env.example"}},
+            {"input": {"TargetFile": ".env.template"}},
+            {"input": {"path": "src/domain/ledger.ts"}},
+            {"input": {"file_path": "README.md"}},
+        ]
+
+        for payload in allowed_payloads:
+            with self.subTest(payload=payload):
+                res = run_safety_gate(payload)
+                self.assertEqual(res.returncode, 0, f"Devrait autoriser : {payload}")
+                self.assertEqual(res.stdout.strip(), "")
+
     def test_invalid_json_fails_open(self):
         res = run_safety_gate("not-valid-json")
         self.assertEqual(res.returncode, 0)
