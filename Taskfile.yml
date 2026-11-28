@@ -1,0 +1,29 @@
+version: '3'
+
+tasks:
+  lint:
+    desc: Lancer les linters du projet
+    cmds:
+      - '[ -f package.json ] && npm run lint || true'
+      - '[ -f go.mod ] && go vet ./... || true'
+
+  typecheck:
+    desc: Vérifier le typage statique
+    cmds:
+      - '[ -f tsconfig.json ] && npx tsc --noEmit || true'
+
+  test:
+    desc: Exécuter les tests unitaires
+    cmds:
+      - '[ -f package.json ] && npm test || true'
+      - '[ -f go.mod ] && go test ./... || true'
+
+  worktree:new:
+    desc: "Créer un worktree isolé pour un sous-agent (usage: task worktree:new -- feat/ma-feature)"
+    cmds:
+      - git worktree add ../wt-{{.CLI_ARGS}} -b {{.CLI_ARGS}}
+
+  worktree:clean:
+    desc: "Nettoyer les worktrees terminés"
+    cmds:
+      - git worktree prune

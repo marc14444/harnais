@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Python (scripts de hooks)
+__pycache__/
+*.py[cod]
+*\$py.class
+.venv/
+.pytest_cache/
+
+# Secrets & Environnement
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Terraform (plans et états locaux)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+
+# Logs & Backups
+*.log
+*.bak
