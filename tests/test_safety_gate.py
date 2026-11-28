@@ -66,11 +66,11 @@ class TestSafetyGate(unittest.TestCase):
 
     def test_blocked_file_paths(self):
         blocked_payloads = [
-            {"input": {"AbsolutePath": "/Users/yaman/project/.env"}},
+            {"input": {"AbsolutePath": "/tmp/project/.env"}},
             {"input": {"TargetFile": ".env.production"}},
-            {"input": {"path": "/Users/yaman/.ssh/id_rsa"}},
+            {"input": {"path": "/tmp/.ssh/id_rsa"}},
             {"input": {"file_path": "certs/private.pem"}},
-            {"input": {"AbsolutePath": "/Users/yaman/.aws/credentials"}},
+            {"input": {"AbsolutePath": "/tmp/.aws/credentials"}},
         ]
 
         for payload in blocked_payloads:
@@ -82,7 +82,7 @@ class TestSafetyGate(unittest.TestCase):
 
     def test_allowed_file_paths(self):
         allowed_payloads = [
-            {"input": {"AbsolutePath": "/Users/yaman/project/.env.example"}},
+            {"input": {"AbsolutePath": "/tmp/project/.env.example"}},
             {"input": {"TargetFile": ".env.template"}},
             {"input": {"path": "src/domain/ledger.ts"}},
             {"input": {"file_path": "README.md"}},
