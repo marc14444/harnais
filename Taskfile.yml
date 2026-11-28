@@ -27,3 +27,19 @@ tasks:
     desc: "Nettoyer les worktrees terminés"
     cmds:
       - git worktree prune
+
+  security:secrets:
+    desc: Scanne le dépôt avec gitleaks pour détecter les secrets avant un push
+    preconditions:
+      - sh: command -v gitleaks
+        msg: "gitleaks n'est pas installé. Lance : brew install gitleaks"
+    cmds:
+      - gitleaks detect --source . --redact --verbose
+
+  security:staged:
+    desc: Scanne uniquement les fichiers stagés (rapide, idéal avant commit)
+    preconditions:
+      - sh: command -v gitleaks
+        msg: "gitleaks n'est pas installé. Lance : brew install gitleaks"
+    cmds:
+      - gitleaks protect --staged --redact --verbose
