@@ -24,5 +24,5 @@ jobs:
       - name: Check Python scripts syntax
         run: python3 -m py_compile .agents/scripts/safety_gate.py .agents/scripts/post_edit_check.py
 
-      - name: Run safety_gate unit tests
+      - name: Run harness unit tests
         run: python3 -m unittest discover -s tests -v
