@@ -1,0 +1,28 @@
+name: Validate Harness
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate hooks.json syntax
+        run: python3 -m json.tool .agents/hooks.json > /dev/null
+
+      - name: Check Python scripts syntax
+        run: python3 -m py_compile .agents/scripts/safety_gate.py .agents/scripts/post_edit_check.py
+
+      - name: Run safety_gate unit tests
+        run: python3 -m unittest discover -s tests -v
